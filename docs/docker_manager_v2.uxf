@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>200</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>QMainWindow
+fontsize=12
+bg=#e8e8e8</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>420</x>
+      <y>20</y>
+      <w>200</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>QObject
+fontsize=12
+bg=#e8e8e8</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>560</y>
+      <w>240</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>/QAbstractItemModel/
+fontsize=12
+bg=#e8e8e8</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>110</y>
+      <w>330</w>
+      <h>254</h>
+    </coordinates>
+    <panel_attributes>MainWindow
+--
+-ui : Ui::MainWindow*
+-facade : ProjectFacade*
+-m_countStatusLabel : QLabel*
+-m_modeStatusLabel : QLabel*
+--
++MainWindow(parent : QWidget*)
+-setupUiDefaults()
+-setupConnections()
+-setupStatusBar()
+&lt;&lt;slot&gt;&gt; -onPlaceholderAction()
+&lt;&lt;slot&gt;&gt; -on_actionAddResource_triggered()
+&lt;&lt;slot&gt;&gt; -onSearch(text : QString)
+&lt;&lt;slot&gt;&gt; -onStartStop()
+&lt;&lt;slot&gt;&gt; -onError(msg : QString)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>420</x>
+      <y>110</y>
+      <w>500</w>
+      <h>382</h>
+    </coordinates>
+    <panel_attributes>ProjectFacade
+--
+-model : ProjectModel*
+-runtime : IContainerRuntime*
+-m_lastError : QString
+-jsonIO : JsonIO
+-dockerfileIO : DockerfileIO
+-composeExporter : ComposeExporter
+--
++createStack(name : QString) : Stack*
++createContainer(s : Stack*, name : QString, img : Image*) : Container*
++createImage(repo : QString, tag : QString, parent : Image*) : Image*
++createVolume(name : QString, driver : QString) : Volume*
++createNetwork(name : QString, subnet : QString) : Network*
++setImageParent(img : Image*, parent : Image*) : bool
++remove(r : Resource*) : bool
++start(c : Container*) / stop(c) / pause(c) / unpause(c)
++save(path : QString) : bool
++load(path : QString) : bool
++exportDockerfile(img : Image*, path : QString) : bool
++importDockerfile(path : QString) : Image*
++exportCompose(s : Stack*, path : QString) : bool
++lastError() : QString
+&lt;&lt;signal&gt;&gt; +errorOccurred(msg : QString)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1000</x>
+      <y>110</y>
+      <w>270</w>
+      <h>134</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+IContainerRuntime
+--
++start(id : QString)
++stop(id : QString)
++pause(id : QString)
++unpause(id : QString)
++isAvailable() : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>960</x>
+      <y>340</y>
+      <w>230</w>
+      <h>94</h>
+    </coordinates>
+    <panel_attributes>SimulatedRuntime
+--
+-timer : QTimer
+-states : QMap&lt;QString, State&gt;
+--
+&lt;&lt;slot&gt;&gt; +tick()
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1230</x>
+      <y>340</y>
+      <w>220</w>
+      <h>78</h>
+    </coordinates>
+    <panel_attributes>DockerCliRuntime
+--
+-process : QProcess*
+--
+-run(args : QStringList) : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>580</y>
+      <w>320</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>JsonIO
+--
++save(m : ProjectModel*, path : QString) : bool
++load(m : ProjectModel*, path : QString) : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>920</x>
+      <y>580</y>
+      <w>300</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>DockerfileIO
+--
++exportImage(img : Image*, path : QString) : bool
++importImage(path : QString) : Image*
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1260</x>
+      <y>580</y>
+      <w>300</w>
+      <h>54</h>
+    </coordinates>
+    <panel_attributes>ComposeExporter
+--
++exportStack(s : Stack*, path : QString) : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>640</y>
+      <w>400</w>
+      <h>334</h>
+    </coordinates>
+    <panel_attributes>ProjectModel
+--
+-stacks : QList&lt;Stack*&gt;
+-images : QList&lt;Image*&gt;
+-volumes : QList&lt;Volume*&gt;
+-networks : QList&lt;Network*&gt;
+--
++index(row : int, col : int, parent : QModelIndex) : QModelIndex
++parent(child : QModelIndex) : QModelIndex
++rowCount(parent : QModelIndex) : int
++columnCount(parent : QModelIndex) : int
++data(idx : QModelIndex, role : int) : QVariant
++setData(idx : QModelIndex, v : QVariant, role : int) : bool
++flags(idx : QModelIndex) : Qt::ItemFlags
++add(r : Resource*) : bool
++remove(r : Resource*) : bool
++findById(id : QString) : Resource*
++isImageInUse(img : Image*) : bool
++portConflicts() : QStringList
++updateState(id : QString, s : State)
++updateStats(id : QString, cpu : double, mem : double)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>1060</y>
+      <w>300</w>
+      <h>158</h>
+    </coordinates>
+    <panel_attributes>/Resource/
+--
+#id : QString
+#name : QString
+#labels : QMap&lt;QString, QString&gt;
+--
++getId() : QString
++getName() : QString
++setName(name : QString)
++setLabel(key : QString, value : QString)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>1340</y>
+      <w>220</w>
+      <h>94</h>
+    </coordinates>
+    <panel_attributes>Network
+--
+-driver : QString
+-subnet : QString
+--
++isValidSubnet() : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>290</x>
+      <y>1340</y>
+      <w>250</w>
+      <h>94</h>
+    </coordinates>
+    <panel_attributes>Stack
+--
+-containers : QList&lt;Container*&gt;
+--
++addContainer(c : Container*)
++removeContainer(c : Container*)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>600</x>
+      <y>1340</y>
+      <w>300</w>
+      <h>343</h>
+    </coordinates>
+    <panel_attributes>Container
+--
+-state : State
+-restartPolicy : RestartPolicy
+-image : Image*
+-networks : QList&lt;Network*&gt;
+-ports : QList&lt;PortMapping*&gt;
+-env : QList&lt;EnvVar*&gt;
+-mounts : QList&lt;Mount*&gt;
+-healthcheck : Healthcheck*
+-cpu : double
+-memory : double
+--
++setState(s : State)
++setImage(img : Image*)
++addEnvVar(e : EnvVar*)
++addPort(p : PortMapping*)
++addMount(m : Mount*)
++setHealthcheck(h : Healthcheck*)
++attachNetwork(n : Network*)
++detachNetwork(n : Network*)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>980</x>
+      <y>1340</y>
+      <w>330</w>
+      <h>222</h>
+    </coordinates>
+    <panel_attributes>Image
+--
+-repository : QString
+-tag : QString
+-parent : Image*
+-env : QList&lt;EnvVar*&gt;
+-exposedPorts : QList&lt;int&gt;
+--
++setParent(p : Image*) : bool
++getChildren() : QList&lt;Image*&gt;
++wouldCreateCycle(p : Image*) : bool
++addEnvVar(e : EnvVar*)
++effectiveEnv() : QList&lt;EnvVar*&gt;
++isInherited(key : QString) : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1420</x>
+      <y>1340</y>
+      <w>180</w>
+      <h>54</h>
+    </coordinates>
+    <panel_attributes>Volume
+--
+-driver : QString
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>390</x>
+      <y>1505</y>
+      <w>150</w>
+      <h>118</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enumeration&gt;&gt;
+State
+--
+Created
+Running
+Paused
+Stopped
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>390</x>
+      <y>1643</y>
+      <w>150</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enumeration&gt;&gt;
+RestartPolicy
+--
+No
+Always
+OnFailure
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>180</x>
+      <y>1835</y>
+      <w>190</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Healthcheck
+--
+-command : QString
+-intervalSec : int
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>450</x>
+      <y>1835</y>
+      <w>230</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>PortMapping
+--
+-hostPort : int
+-containerPort : int
+-protocol : Protocol
+--
++isValid() : bool
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>720</x>
+      <y>1835</y>
+      <w>200</w>
+      <h>94</h>
+    </coordinates>
+    <panel_attributes>/Mount/
+--
+#target : QString
+#readOnly : bool
+--
+/+kind() : QString/
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>960</x>
+      <y>1835</y>
+      <w>200</w>
+      <h>94</h>
+    </coordinates>
+    <panel_attributes>EnvVar
+--
+-key : QString
+-value : QString
+--
++setValue(v : QString)
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>450</x>
+      <y>2015</y>
+      <w>140</w>
+      <h>86</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Protocol
+--
+TCP
+UDP
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>620</x>
+      <y>2015</y>
+      <w>160</w>
+      <h>78</h>
+    </coordinates>
+    <panel_attributes>BindMount
+--
+-hostPath : QString
+--
++kind() : QString
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>800</x>
+      <y>2015</y>
+      <w>160</w>
+      <h>78</h>
+    </coordinates>
+    <panel_attributes>TmpfsMount
+--
+-sizeMb : int
+--
++kind() : QString
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>980</x>
+      <y>2015</y>
+      <w>180</w>
+      <h>78</h>
+    </coordinates>
+    <panel_attributes>VolumeMount
+--
+-volume : Volume*
+--
++kind() : QString
+fontsize=12</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>80</x>
+      <y>16</y>
+      <w>80</w>
+      <h>134</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;94.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>480</x>
+      <y>16</y>
+      <w>80</w>
+      <h>134</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;94.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>100</x>
+      <y>556</y>
+      <w>80</w>
+      <h>124</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;84.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>90</x>
+      <y>1178</y>
+      <w>660</w>
+      <h>202</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>620.0;40.0;620.0;101.0;40.0;101.0;40.0;162.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>375</x>
+      <y>1178</y>
+      <w>375</w>
+      <h>202</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>335.0;40.0;335.0;101.0;40.0;101.0;40.0;162.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>670</x>
+      <y>1178</y>
+      <w>120</w>
+      <h>202</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;101.0;80.0;101.0;80.0;162.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>670</x>
+      <y>1178</y>
+      <w>515</w>
+      <h>202</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;101.0;475.0;101.0;475.0;162.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>670</x>
+      <y>1178</y>
+      <w>880</w>
+      <h>202</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;101.0;840.0;101.0;840.0;162.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1035</x>
+      <y>204</y>
+      <w>140</w>
+      <h>176</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>100.0;40.0;100.0;88.0;40.0;88.0;40.0;136.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1095</x>
+      <y>204</y>
+      <w>285</w>
+      <h>176</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;88.0;245.0;88.0;245.0;136.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>660</x>
+      <y>1889</y>
+      <w>200</w>
+      <h>166</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>160.0;40.0;160.0;83.0;40.0;83.0;40.0;126.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>780</x>
+      <y>1889</y>
+      <w>140</w>
+      <h>166</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;83.0;100.0;83.0;100.0;126.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>780</x>
+      <y>1889</y>
+      <w>330</w>
+      <h>166</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;83.0;290.0;83.0;290.0;126.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>310</x>
+      <y>120</y>
+      <w>150</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=1
+m2=1
+r2=-facade</panel_attributes>
+    <additional_attributes>40.0;40.0;110.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>880</x>
+      <y>120</y>
+      <w>160</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=1
+m2=1
+r2=-runtime</panel_attributes>
+    <additional_attributes>40.0;40.0;120.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>380</x>
+      <y>452</y>
+      <w>130</w>
+      <h>288</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1
+r2=-model</panel_attributes>
+    <additional_attributes>90.0;40.0;90.0;248.0;40.0;248.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>680</x>
+      <y>452</y>
+      <w>80</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1
+r2=-jsonIO</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;94.0;40.0;94.0;40.0;128.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>680</x>
+      <y>452</y>
+      <w>430</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1
+r2=-dockerfileIO</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;94.0;390.0;94.0;390.0;128.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>680</x>
+      <y>452</y>
+      <w>770</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1
+r2=-composeExporter</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;94.0;730.0;94.0;730.0;128.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>934</y>
+      <w>80</w>
+      <h>446</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-networks</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;406.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>290</x>
+      <y>934</y>
+      <w>80</w>
+      <h>446</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-stacks</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;406.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>380</x>
+      <y>904</y>
+      <w>860</w>
+      <h>476</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-images</panel_attributes>
+    <additional_attributes>40.0;40.0;820.0;40.0;820.0;436.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>380</x>
+      <y>874</y>
+      <w>1200</w>
+      <h>506</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-volumes</panel_attributes>
+    <additional_attributes>40.0;40.0;1160.0;40.0;1160.0;466.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>500</x>
+      <y>1350</y>
+      <w>140</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1..*
+r2=-containers</panel_attributes>
+    <additional_attributes>40.0;40.0;100.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1350</y>
+      <w>160</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=1
+r2=-image</panel_attributes>
+    <additional_attributes>40.0;40.0;120.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>90</x>
+      <y>1394</y>
+      <w>550</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+m1=0..*
+m2=0..*
+r2=-networks</panel_attributes>
+    <additional_attributes>510.0;86.0;40.0;86.0;40.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1270</x>
+      <y>1360</y>
+      <w>130</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=0..1
+r2=-parent (FROM)</panel_attributes>
+    <additional_attributes>40.0;40.0;90.0;40.0;90.0;110.0;40.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1070</x>
+      <y>1522</y>
+      <w>80</w>
+      <h>353</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-env</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;313.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>500</x>
+      <y>1515</y>
+      <w>140</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=1
+r2=-state</panel_attributes>
+    <additional_attributes>100.0;40.0;40.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>500</x>
+      <y>1643</y>
+      <w>140</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=1
+r2=-restartPolicy</panel_attributes>
+    <additional_attributes>100.0;40.0;40.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>235</x>
+      <y>1643</y>
+      <w>425</w>
+      <h>232</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..1
+r2=-healthcheck</panel_attributes>
+    <additional_attributes>385.0;40.0;385.0;152.0;40.0;152.0;40.0;192.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>620</x>
+      <y>1643</y>
+      <w>80</w>
+      <h>232</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-ports</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;192.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>740</x>
+      <y>1643</y>
+      <w>80</w>
+      <h>232</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-mounts</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;192.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>840</x>
+      <y>1643</y>
+      <w>200</w>
+      <h>232</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=0..*
+r2=-env</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;152.0;160.0;152.0;160.0;192.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>470</x>
+      <y>1905</y>
+      <w>80</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=1
+r2=-protocol</panel_attributes>
+    <additional_attributes>40.0;40.0;40.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1120</x>
+      <y>1354</y>
+      <w>460</w>
+      <h>741</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m1=0..*
+m2=1
+r2=-volume</panel_attributes>
+    <additional_attributes>40.0;701.0;420.0;701.0;420.0;40.0</additional_attributes>
+  </element>
+</diagram>

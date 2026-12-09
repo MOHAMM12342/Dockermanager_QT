@@ -1,0 +1,314 @@
+@startuml
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #7A68B8
+}
+title Docker Manager – diagramme de classes (V1 + V2)
+
+class QAbstractItemModel <<Qt>>
+class QSortFilterProxyModel <<Qt>>
+
+class MainWindow {
+  -facade : ProjectFacade*
+  -proxy : FilterProxyModel*
+  -tree : QTreeView*
+  -details : DetailsPanel*
+  -dashboard : Dashboard*
+  +MainWindow(facade : ProjectFacade*, parent : QWidget* = nullptr)
+  -onSelectionChanged(current : QModelIndex)
+  -onSearchTextChanged(text : QString)
+  -onAddResource()
+  -onDeleteSelected()
+  -onImport()
+  -onExport()
+  -onStartStop()
+}
+
+class FilterProxyModel {
+  -text : QString
+  +setFilterText(text : QString)
+  #filterAcceptsRow(row : int, parent : QModelIndex) : bool
+}
+
+class DetailsPanel {
+  -mapper : QDataWidgetMapper*
+  +setModel(model : QAbstractItemModel*)
+  +setCurrent(index : QModelIndex)
+}
+
+class ResourceDelegate {
+  +createEditor(parent : QWidget*, opt : QStyleOptionViewItem, idx : QModelIndex) : QWidget*
+  +setEditorData(editor : QWidget*, idx : QModelIndex)
+  +setModelData(editor : QWidget*, model : QAbstractItemModel*, idx : QModelIndex)
+}
+
+class Dashboard {
+  +setModel(model : ProjectModel*)
+  #paintEvent(e : QPaintEvent*)
+  -countByState() : QMap<State, int>
+  -drawGauge(p : QPainter&, area : QRect, value : double)
+  -drawAlerts(p : QPainter&, area : QRect)
+}
+
+class ProjectFacade {
+  -model : ProjectModel*
+  -runtime : IContainerRuntime*
+  -lastError : QString
+  +ProjectFacade(runtime : IContainerRuntime*, parent : QObject* = nullptr)
+  +model() : ProjectModel*
+  +lastError() : QString
+  +createStack(name : QString) : Stack*
+  +createContainer(stack : Stack*, name : QString, image : Image*) : Container*
+  +createImage(repo : QString, tag : QString, parent : Image* = nullptr) : Image*
+  +createVolume(name : QString, driver : QString) : Volume*
+  +createNetwork(name : QString, driver : QString, subnet : QString) : Network*
+  +setImageParent(img : Image*, parent : Image*) : bool
+  +removeResource(r : Resource*) : bool
+  +portConflicts() : QList<PortMapping*>
+  +start(c : Container*)
+  +stop(c : Container*)
+  +pause(c : Container*)
+  +unpause(c : Container*)
+  +isSimulation() : bool
+  +saveProject(path : QString) : bool
+  +loadProject(path : QString) : bool
+  +exportDockerfile(img : Image*, path : QString) : bool
+  +importDockerfile(path : QString) : Image*
+  +exportCompose(stack : Stack*, path : QString) : bool
+  +errorOccurred(msg : QString)  «signal»
+}
+
+class ConsistencyValidator {
+  +{static} hasCycle(img : Image*, newParent : Image*) : bool
+  +{static} canRemove(r : Resource*, error : QString&) : bool
+  +{static} portConflicts(model : ProjectModel*) : QList<PortMapping*>
+}
+
+class ProjectModel {
+  -stacks : QList<Stack*>
+  -images : QList<Image*>
+  -volumes : QList<Volume*>
+  -networks : QList<Network*>
+  +index(row : int, column : int, parent : QModelIndex) : QModelIndex
+  +parent(child : QModelIndex) : QModelIndex
+  +rowCount(parent : QModelIndex) : int
+  +columnCount(parent : QModelIndex) : int
+  +data(index : QModelIndex, role : int) : QVariant
+  +setData(index : QModelIndex, value : QVariant, role : int) : bool
+  +flags(index : QModelIndex) : Qt::ItemFlags
+  +headerData(section : int, o : Qt::Orientation, role : int) : QVariant
+  +resourceAt(index : QModelIndex) : Resource*
+  +indexOf(r : Resource*) : QModelIndex
+  +addResource(r : Resource*, parent : Resource* = nullptr) : bool
+  +removeResource(r : Resource*) : bool
+  +findById(id : QString) : Resource*
+  +onStateChanged(id : QString, s : State)  «slot»
+  +onStatsUpdated(id : QString, cpu : double, memMb : double)  «slot»
+  +dataChanged(...)  «signal»
+}
+
+abstract class Resource {
+  -id : QString
+  -name : QString
+  -labels : QMap<QString, QString>
+  +id() : QString
+  +name() : QString
+  +setName(name : QString)
+  +labels() : QMap<QString, QString>
+  +setLabel(key : QString, value : QString)
+}
+
+class Stack {
+  +containers() : QList<Container*>
+  +addContainer(c : Container*)
+  +removeContainer(c : Container*)
+}
+
+class Container {
+  -state : State
+  -restart : RestartPolicy
+  -cpu : double
+  -memMb : double
+  +state() : State
+  +setState(s : State)
+  +image() : Image*
+  +setImage(img : Image*)
+  +envVars() : QList<EnvVar*>
+  +addEnvVar(e : EnvVar*)
+  +ports() : QList<PortMapping*>
+  +addPort(p : PortMapping*)
+  +mounts() : QList<Mount*>
+  +addMount(m : Mount*)
+  +healthcheck() : Healthcheck*
+  +setHealthcheck(h : Healthcheck*)
+  +networks() : QList<Network*>
+  +attachNetwork(n : Network*)
+  +detachNetwork(n : Network*)
+}
+
+class Image {
+  -repository : QString
+  -tag : QString
+  -env : QList<EnvVar*>
+  -exposedPorts : QList<int>
+  +parentImage() : Image*
+  +setParentImage(p : Image*) : bool
+  +children() : QList<Image*>
+  +addEnvVar(e : EnvVar*)
+  +effectiveEnv() : QList<EnvVar*>
+  +isInherited(key : QString) : bool
+  +effectiveExposedPorts() : QList<int>
+}
+
+class Network {
+  -driver : QString
+  -subnet : QString
+  +isValidSubnet() : bool
+}
+
+class Volume {
+  -driver : QString
+}
+
+class EnvVar {
+  -key : QString
+  -value : QString
+  +setValue(v : QString)
+}
+
+class PortMapping {
+  -hostPort : int
+  -containerPort : int
+  -proto : Protocol
+  +isValid() : bool
+}
+
+class Healthcheck {
+  -command : QString
+  -intervalSec : int
+}
+
+abstract class Mount {
+  -target : QString
+  -readOnly : bool
+  +{abstract} kind() : QString
+}
+
+class BindMount {
+  -hostPath : QString
+  +kind() : QString
+}
+
+class VolumeMount {
+  -volume : Volume*
+  +volume() : Volume*
+  +kind() : QString
+}
+
+class TmpfsMount {
+  -size : qint64
+  +kind() : QString
+}
+
+enum State {
+  Created
+  Running
+  Paused
+  Stopped
+}
+
+enum RestartPolicy {
+  No
+  Always
+  OnFailure
+}
+
+enum Protocol {
+  TCP
+  UDP
+}
+
+class JsonIO {
+  +{static} save(model : ProjectModel*, path : QString) : bool
+  +{static} load(model : ProjectModel*, path : QString) : bool
+}
+
+class DockerfileIO {
+  +{static} exportImage(img : Image*, path : QString) : bool
+  +{static} importImage(path : QString, model : ProjectModel*) : Image*
+}
+
+class ComposeExporter {
+  +{static} exportStack(s : Stack*, path : QString) : bool
+}
+
+interface IContainerRuntime {
+  +start(id : QString)
+  +stop(id : QString)
+  +pause(id : QString)
+  +unpause(id : QString)
+  +isAvailable() : bool
+  +stateChanged(id : QString, s : State)  «signal»
+  +statsUpdated(id : QString, cpu : double, memMb : double)  «signal»
+}
+
+class SimulatedRuntime {
+  -timer : QTimer*
+  -states : QMap<QString, State>
+  +tick()  «slot»
+}
+
+class DockerCliRuntime {
+  -process : QProcess*
+}
+
+' ---------- héritage ----------
+QAbstractItemModel <|-- ProjectModel
+QSortFilterProxyModel <|-- FilterProxyModel
+Resource <|-- Stack
+Resource <|-- Container
+Resource <|-- Image
+Resource <|-- Network
+Resource <|-- Volume
+Mount <|-- BindMount
+Mount <|-- VolumeMount
+Mount <|-- TmpfsMount
+IContainerRuntime <|.. SimulatedRuntime : V2
+IContainerRuntime <|.. DockerCliRuntime : V3
+
+' ---------- composition ----------
+ProjectModel "1" *-- "*" Stack
+ProjectModel "1" *-- "*" Image
+ProjectModel "1" *-- "*" Volume
+ProjectModel "1" *-- "*" Network
+Stack "1" *-- "1..*" Container
+Container "1" *-- "0..*" EnvVar
+Container "1" *-- "0..*" PortMapping
+Container "1" *-- "0..*" Mount
+Container "1" *-- "0..1" Healthcheck
+ProjectFacade "1" *-- "1" ProjectModel
+MainWindow *-- Dashboard
+MainWindow *-- DetailsPanel
+MainWindow *-- FilterProxyModel
+
+' ---------- associations ----------
+Container "*" --> "1" Image : utilise
+Container "*" --> "0..*" Network : attaché à
+Image "0..*" --> "0..1" Image : parent (FROM)
+VolumeMount "*" --> "1" Volume
+MainWindow --> ProjectFacade
+ProjectFacade --> IContainerRuntime
+ProjectModel ..> IContainerRuntime : écoute
+FilterProxyModel --> ProjectModel
+DetailsPanel --> ResourceDelegate
+Dashboard --> ProjectModel
+ProjectFacade ..> ConsistencyValidator
+ProjectFacade ..> JsonIO
+ProjectFacade ..> DockerfileIO
+ProjectFacade ..> ComposeExporter
+@enduml
