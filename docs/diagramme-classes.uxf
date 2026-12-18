@@ -1,4 +1,4 @@
-<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><element><id>UMLClass</id><coordinates><x>0</x><y>54</y><w>207</w><h>207</h></coordinates><panel_attributes>*MainWindow*
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>0</x><y>48</y><w>184</w><h>184</h></coordinates><panel_attributes>*MainWindow*
 --
 - facade
 - proxy
@@ -14,7 +14,7 @@
 - onImport() / onExport()
 - onStartStop()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>270</x><y>54</y><w>198</w><h>90</h></coordinates><panel_attributes>QSortFilterProxyModel
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>48</y><w>176</w><h>80</h></coordinates><panel_attributes>QSortFilterProxyModel
 *FilterProxyModel*
 --
 - text
@@ -22,20 +22,20 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + setFilterText(text)
 # filterAcceptsRow()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>270</x><y>180</y><w>198</w><h>81</h></coordinates><panel_attributes>*DetailsPanel*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>160</y><w>176</w><h>72</h></coordinates><panel_attributes>*DetailsPanel*
 --
 - mapper
 --
 + setModel(model)
 + setCurrent(index)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>270</x><y>306</y><w>198</w><h>81</h></coordinates><panel_attributes>*ResourceDelegate*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>272</y><w>176</w><h>72</h></coordinates><panel_attributes>*ResourceDelegate*
 --
 + createEditor()
 + setEditorData()
 + setModelData()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>324</y><w>207</w><h>108</h></coordinates><panel_attributes>*Dashboard*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>288</y><w>184</w><h>96</h></coordinates><panel_attributes>*Dashboard*
 --
 + setModel(model)
 # paintEvent()
@@ -43,7 +43,7 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 - drawGauge()
 - drawAlerts()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>603</x><y>54</y><w>252</w><h>297</h></coordinates><panel_attributes>*ProjectFacade*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>536</x><y>48</y><w>224</w><h>264</h></coordinates><panel_attributes>*ProjectFacade*
 --
 - model
 - runtime
@@ -65,27 +65,27 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + exportCompose(stack, path)
 + errorOccurred(msg) «signal»
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>54</y><w>225</w><h>72</h></coordinates><panel_attributes>*ConsistencyValidator*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>48</y><w>200</w><h>64</h></coordinates><panel_attributes>*ConsistencyValidator*
 --
 + {static} hasCycle(img, newParent)
 + {static} canRemove(r)
 + {static} portConflicts(model)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>144</y><w>225</w><h>63</h></coordinates><panel_attributes>*JsonIO*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>128</y><w>200</w><h>56</h></coordinates><panel_attributes>*JsonIO*
 --
 + {static} save(model, path)
 + {static} load(model, path)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>225</y><w>225</w><h>63</h></coordinates><panel_attributes>*DockerfileIO*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>200</y><w>200</w><h>56</h></coordinates><panel_attributes>*DockerfileIO*
 --
 + {static} exportImage(img, path)
 + {static} importImage(path, model)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>306</y><w>225</w><h>45</h></coordinates><panel_attributes>*ComposeExporter*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>272</y><w>200</w><h>40</h></coordinates><panel_attributes>*ComposeExporter*
 --
 + {static} exportStack(stack, path)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>603</x><y>423</y><w>252</w><h>198</h></coordinates><panel_attributes>QAbstractItemModel
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>536</x><y>376</y><w>224</w><h>176</h></coordinates><panel_attributes>QAbstractItemModel
 *ProjectModel*
 --
 - stacks, images, volumes, networks
@@ -98,7 +98,7 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + onStatsUpdated(id, cpu, mem) «slot»
 + dataChanged() «signal»
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>972</x><y>432</y><w>207</w><h>126</h></coordinates><panel_attributes>*/Resource/*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>856</x><y>392</y><w>184</w><h>112</h></coordinates><panel_attributes>*/Resource/*
 --
 - id
 - name
@@ -107,13 +107,13 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + id() / name() / setName(name)
 + labels() / setLabel(key, val)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>522</x><y>729</y><w>153</w><h>81</h></coordinates><panel_attributes>*Stack*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>440</x><y>664</y><w>136</w><h>72</h></coordinates><panel_attributes>*Stack*
 --
 + containers()
 + addContainer(c)
 + removeContainer(c)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>747</x><y>729</y><w>207</w><h>207</h></coordinates><panel_attributes>*Container*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>664</x><y>664</y><w>184</w><h>184</h></coordinates><panel_attributes>*Container*
 --
 - state : State
 - restart : RestartPolicy
@@ -127,7 +127,7 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + healthcheck() / setHealth(h)
 + networks() / attachNetwork(n)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1035</x><y>729</y><w>198</w><h>162</h></coordinates><panel_attributes>*Image*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>664</y><w>176</w><h>144</h></coordinates><panel_attributes>*Image*
 --
 - repository, tag
 - env, exposedPorts
@@ -139,61 +139,61 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + isInherited(key)
 + effectiveExposedPorts()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1350</x><y>729</y><w>153</w><h>54</h></coordinates><panel_attributes>*Volume*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1216</x><y>704</y><w>136</w><h>48</h></coordinates><panel_attributes>*Volume*
 --
 - driver
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1359</x><y>837</y><w>153</w><h>72</h></coordinates><panel_attributes>*Network*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1160</x><y>880</y><w>136</w><h>64</h></coordinates><panel_attributes>*Network*
 --
 - driver
 - subnet
 --
 + isValidSubnet()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>522</x><y>1017</y><w>153</w><h>63</h></coordinates><panel_attributes>*EnvVar*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>440</x><y>936</y><w>136</w><h>56</h></coordinates><panel_attributes>*EnvVar*
 --
 - key, value
 --
 + setValue(v)
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>702</x><y>1017</y><w>153</w><h>81</h></coordinates><panel_attributes>*PortMapping*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>624</x><y>936</y><w>136</w><h>80</h></coordinates><panel_attributes>*PortMapping*
 --
 - hostPort, containerPort
 - proto : Protocol
 --
 + isValid()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>882</x><y>1017</y><w>153</w><h>63</h></coordinates><panel_attributes>*Healthcheck*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>800</x><y>936</y><w>136</w><h>56</h></coordinates><panel_attributes>*Healthcheck*
 --
 - command
 - intervalSec
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1107</x><y>1017</y><w>162</w><h>72</h></coordinates><panel_attributes>*/Mount/*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1008</x><y>944</y><w>144</w><h>64</h></coordinates><panel_attributes>*/Mount/*
 --
 - target
 - readOnly
 --
 + {abstract} kind()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>999</x><y>1161</y><w>144</w><h>54</h></coordinates><panel_attributes>*BindMount*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>880</x><y>1096</y><w>128</w><h>56</h></coordinates><panel_attributes>*BindMount*
 --
 - hostPath
 --
 + kind()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1170</x><y>1161</y><w>153</w><h>63</h></coordinates><panel_attributes>*VolumeMount*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1032</x><y>1096</y><w>136</w><h>64</h></coordinates><panel_attributes>*VolumeMount*
 --
 - volume
 --
 + volume() / kind()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1350</x><y>1161</y><w>144</w><h>54</h></coordinates><panel_attributes>*TmpfsMount*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1192</x><y>1096</y><w>128</w><h>56</h></coordinates><panel_attributes>*TmpfsMount*
 --
 - size
 --
 + kind()
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>522</x><y>1161</y><w>126</w><h>99</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>440</x><y>1096</y><w>112</w><h>88</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
 *State*
 --
 Created
@@ -201,20 +201,20 @@ Running
 Paused
 Stopped
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>666</x><y>1161</y><w>126</w><h>90</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>576</x><y>1096</y><w>112</w><h>80</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
 *RestartPolicy*
 --
 No
 Always
 OnFailure
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>819</x><y>1161</y><w>117</w><h>72</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>712</x><y>1096</y><w>104</w><h>64</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
 *Protocol*
 --
 TCP
 UDP
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1665</x><y>54</y><w>243</w><h>126</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1480</x><y>48</y><w>216</w><h>112</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 *IContainerRuntime*
 --
 + start(id) / stop(id)
@@ -223,43 +223,72 @@ fg=black</panel_attributes><additional_attributes></additional_attributes></elem
 + stateChanged(id, s) «signal»
 + statsUpdated(id, cpu, mem) «signal»
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1665</x><y>234</y><w>216</w><h>63</h></coordinates><panel_attributes>*SimulatedRuntime*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1480</x><y>208</y><w>192</w><h>56</h></coordinates><panel_attributes>*SimulatedRuntime*
 --
 - timer, states
 --
 + tick() «slot»
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1665</x><y>342</y><w>216</w><h>54</h></coordinates><panel_attributes>*DockerCliRuntime*
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1480</x><y>304</y><w>192</w><h>48</h></coordinates><panel_attributes>*DockerCliRuntime*
 --
 - process
 bg=white
-fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>198</x><y>90</y><w>90</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-fg=white</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>198</x><y>216</y><w>90</w><h>27</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-fg=white</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>90</x><y>252</y><w>27</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-fg=white</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>252</y><w>27</w><h>72</h></coordinates><panel_attributes>lt=-&gt;
-fg=white</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>198</x><y>153</y><w>423</w><h>27</h></coordinates><panel_attributes>lt=-&gt;
-fg=white</panel_attributes><additional_attributes>10;10;450;10</additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>135</y><w>261</w><h>333</h></coordinates><panel_attributes>lt=-&gt;
+fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>176</x><y>80</y><w>80</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>176</x><y>192</y><w>80</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>80</x><y>224</y><w>24</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>224</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=-&gt;
+fg=white</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>176</x><y>128</y><w>376</w><h>24</h></coordinates><panel_attributes>lt=-&gt;
+fg=white</panel_attributes><additional_attributes>10;10;450;10</additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>112</y><w>232</w><h>304</h></coordinates><panel_attributes>lt=-&gt;
 source
-fg=white</panel_attributes><additional_attributes>10;15;10;35;170;35;170;355;270;355</additional_attributes></element><element><id>Relation</id><coordinates><x>198</x><y>405</y><w>423</w><h>126</h></coordinates><panel_attributes>lt=-&gt;
-fg=white</panel_attributes><additional_attributes>10;10;450;115</additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>342</y><w>27</w><h>99</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-fg=white</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>81</y><w>108</w><h>27</h></coordinates><panel_attributes>lt=.&gt;
-fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>171</y><w>108</w><h>27</h></coordinates><panel_attributes>lt=.&gt;
-fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>252</y><w>108</w><h>27</h></coordinates><panel_attributes>lt=.&gt;
-fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>324</y><w>108</w><h>27</h></coordinates><panel_attributes>lt=.&gt;
-fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>783</x><y>0</y><w>900</w><h>117</h></coordinates><panel_attributes>lt=-&gt;
+fg=white</panel_attributes><additional_attributes>10;15;10;45;170;45;170;365;270;365</additional_attributes></element><element><id>Relation</id><coordinates><x>176</x><y>360</y><w>376</w><h>112</h></coordinates><panel_attributes>lt=-&gt;
+fg=white</panel_attributes><additional_attributes>10;10;450;115</additional_attributes></element><element><id>Relation</id><coordinates><x>640</x><y>304</y><w>24</w><h>88</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>72</y><w>96</w><h>24</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>152</y><w>96</w><h>24</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>224</y><w>96</w><h>24</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>288</y><w>96</w><h>24</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;10;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>696</x><y>0</y><w>800</w><h>104</h></coordinates><panel_attributes>lt=-&gt;
 utilise
-fg=white</panel_attributes><additional_attributes>10;55;10;20;940;20;940;105;980;105</additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>135</y><w>837</w><h>315</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;55;10;20;940;20;940;105;980;105</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>120</y><w>744</w><h>280</h></coordinates><panel_attributes>lt=.&gt;
 écoute
-fg=white</panel_attributes><additional_attributes>10;325;870;325;870;10;910;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1746</x><y>171</y><w>36</w><h>81</h></coordinates><panel_attributes>lt=&lt;&lt;.
+fg=white</panel_attributes><additional_attributes>10;325;870;325;870;10;910;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1552</x><y>152</y><w>32</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.
 V2
-fg=white</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>1845</x><y>171</y><w>108</w><h>216</h></coordinates><panel_attributes>lt=&lt;&lt;.
+fg=white</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>1640</x><y>152</y><w>96</w><h>192</h></coordinates><panel_attributes>lt=&lt;&lt;.
 V3
-fg=white</panel_attributes><additional_attributes>10;10;10;35;85;35;85;215;40;215</additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>612</y><w>126</w><h>135</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;10;10;35;85;35;85;215;40;215</additional_attributes></element><element><id>Relation</id><coordinates><x>496</x><y>544</y><w>128</w><h>128</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m2=*
-fg=white</panel_attributes><additional_attributes>120;10;120;80;10;80;10;125</additional_attributes></element><element><id>Relation</id><coordinates><x>711</x><y>612</y><w>477</w><h>135</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>137;19;137;73;10;73;10;148</additional_attributes></element><element><id>Relation</id><coordinates><x>672</x><y>544</y><w>328</w><h>128</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m2=*
-fg=white</panel_attributes><additional_attributes>10;10;10;80;500;80;500;125</additional_attributes></element><element><id>Relation</id><coordinates><x>711</x><y>612</y><w>747</w><h>135</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;10;73;383;73;383;148</additional_attributes></element><element><id>Relation</id><coordinates><x>616</x><y>544</y><w>656</w><h>168</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m2=*
-fg=white</panel_attributes><additional_attributes>10;10;10;80;800;80;800;125</additional_attributes></element><element><id>Relation</id><coordinates><x>711</x><y>612</y><w>873</w><h>279</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;10;73;795;73;795;198</additional_attributes></element><element><id>Relation</id><coordinates><x>632</x><y>544</y><w>584</w><h>352</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m2=*
-fg=white</panel_attributes><additional_attributes>10;10;10;80;950;80;950;285;890;285</additional_attributes></element></diagram>
+fg=white</panel_attributes><additional_attributes>10;19;10;73;705;73;702;424</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>496</y><w>464</w><h>184</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>555;19;555;81;10;81;10;211</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>496</y><w>208</w><h>184</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>235;19;235;111;10;111;10;211</additional_attributes></element><element><id>Relation</id><coordinates><x>936</x><y>496</y><w>96</w><h>184</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;10;91;97;91;97;211</additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>488</y><w>368</w><h>232</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;10;81;439;81;439;271</additional_attributes></element><element><id>Relation</id><coordinates><x>568</x><y>696</y><w>104</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=1..*
+fg=white</panel_attributes><additional_attributes>19;19;118;19</additional_attributes></element><element><id>Relation</id><coordinates><x>840</x><y>704</y><w>104</w><h>32</h></coordinates><panel_attributes>lt=-&gt;
+utilise
+fg=white</panel_attributes><additional_attributes>19;19;118;19</additional_attributes></element><element><id>Relation</id><coordinates><x>840</x><y>816</y><w>328</w><h>80</h></coordinates><panel_attributes>lt=-&gt;
+attaché à
+fg=white</panel_attributes><additional_attributes>19;19;393;89</additional_attributes></element><element><id>Relation</id><coordinates><x>1096</x><y>688</y><w>88</w><h>72</h></coordinates><panel_attributes>lt=-&gt;
+FROM
+fg=white</panel_attributes><additional_attributes>19;19;64;19;64;73;19;73</additional_attributes></element><element><id>Relation</id><coordinates><x>496</x><y>840</y><w>248</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..*
+fg=white</panel_attributes><additional_attributes>289;19;289;70;10;70;10;122</additional_attributes></element><element><id>Relation</id><coordinates><x>680</x><y>840</y><w>88</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..*
+fg=white</panel_attributes><additional_attributes>82;19;82;70;10;70;10;122</additional_attributes></element><element><id>Relation</id><coordinates><x>792</x><y>840</y><w>88</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..1
+fg=white</panel_attributes><additional_attributes>10;19;10;70;76;70;76;122</additional_attributes></element><element><id>Relation</id><coordinates><x>760</x><y>840</y><w>312</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..*
+fg=white</panel_attributes><additional_attributes>10;19;10;70;356;70;356;132</additional_attributes></element><element><id>Relation</id><coordinates><x>928</x><y>1000</y><w>144</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>154;19;154;71;10;71;10;123</additional_attributes></element><element><id>Relation</id><coordinates><x>1080</x><y>1000</y><w>24</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;11;123</additional_attributes></element><element><id>Relation</id><coordinates><x>1128</x><y>1000</y><w>120</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=white</panel_attributes><additional_attributes>10;19;10;71;127;71;127;123</additional_attributes></element><element><id>Relation</id><coordinates><x>1088</x><y>720</y><w>376</w><h>480</h></coordinates><panel_attributes>lt=-&gt;
+référence
+fg=white</panel_attributes><additional_attributes>10;554;10;584;395;584;395;19;334;19</additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>808</y><w>280</w><h>328</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>322;19;10;19;10;391;40;391</additional_attributes></element><element><id>Relation</id><coordinates><x>584</x><y>840</y><w>96</w><h>264</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>101;19;101;60;10;60;10;285;46;285;46;312</additional_attributes></element><element><id>Relation</id><coordinates><x>680</x><y>1008</y><w>88</w><h>96</h></coordinates><panel_attributes>lt=.&gt;
+fg=white</panel_attributes><additional_attributes>10;19;10;60;91;60;91;109</additional_attributes></element></diagram>
