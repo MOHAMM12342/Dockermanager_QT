@@ -12,7 +12,7 @@
  * Les changements d'état sont immédiats ; toutes les secondes, des
  * statistiques CPU/mémoire aléatoires sont émises pour les conteneurs actifs.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class SimulatedRuntime : public IContainerRuntime
 {

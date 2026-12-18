@@ -1,0 +1,196 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.1cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newcommand{\screenshot}[2]{%
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{screenshots/#1}{%
+            \includegraphics[width=0.84\textwidth]{screenshots/#1}%
+        }{%
+            \fbox{\parbox{0.84\textwidth}{\centering\vspace{1cm}%
+            \textbf{[Capture manquante : \texttt{screenshots/#1}]}\\[0.3em]
+            \small #2\vspace{1cm}}}%
+        }%
+        \caption{#2}
+    \end{figure}
+}
+
+\title{\textbf{Projet LAOA 2026 — Docker Manager}\\[0.4em]
+\large Rapport de conception, fonctionnalités et guide de démonstration}
+\author{Houda Masdari \and Mohammed Baddi}
+\date{18 décembre 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Présentation du projet et architecture MVC}
+% ============================================================================
+
+\textbf{Dockermanager} est une application bureautique développée en \textbf{C++17} avec \textbf{Qt 6} (\texttt{Core}, \texttt{Gui}, \texttt{Widgets}) permettant de concevoir, organiser, valider et piloter des définitions de conteneurs Docker (stacks, conteneurs, images, volumes et réseaux).
+
+\subsection{Séparation Modèle / Vue / Contrôleur}
+Conformément aux exigences du sujet, l'application sépare strictement les données, l'affichage et la logique applicative :
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Modèle (\texttt{ProjectModel})} : hérite de \texttt{QAbstractItemModel} et expose une arborescence à 4 catégories racines (\textit{Stacks}, \textit{Images}, \textit{Volumes}, \textit{Réseaux}). Les entités métier héritent de \texttt{Resource} (\texttt{Stack}, \texttt{Container}, \texttt{Image}, \texttt{Volume}, \texttt{Network}) et composent leurs sous-éléments (\texttt{PortMapping}, \texttt{EnvVar}, \texttt{Healthcheck}, \texttt{Mount} décliné en \texttt{BindMount}, \texttt{VolumeMount} et \texttt{TmpfsMount}).
+    \item \textbf{Contrôleur / Façade (\texttt{ProjectFacade})} : point d'entrée unique de l'interface vers le modèle. Il centralise la création, la suppression, le contrôle de cohérence, la persistance (\texttt{JsonIO}, \texttt{DockerfileIO}, \texttt{ComposeExporter}) et le pilotage du moteur d'exécution (\texttt{IContainerRuntime}).
+    \item \textbf{Vue (\texttt{MainWindow})} : affiche l'arborescence filtrable à gauche (\texttt{QTreeView} + \texttt{QSortFilterProxyModel}), un panneau d'édition directe à droite (sans boîtes de dialogue intermédiaires), un tableau de bord en bas et une barre d'état pour les confirmations et erreurs.
+\end{itemize}
+
+\subsection{Diagramme de classes}
+Le diagramme complet est fourni dans \texttt{docs/diagramme-classes.uxf} (et \texttt{docs/diagramme-classes.puml}).
+
+\screenshot{diagramme-classes.png}{Diagramme de classes complet de Dockermanager.}
+
+% ============================================================================
+\section{Fonctionnalités implémentées}
+% ============================================================================
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{4.4cm} p{10.5cm}}
+\toprule
+\textbf{Domaine} & \textbf{Fonctionnalités disponibles} \\
+\midrule
+Gestion CRUD & Création et suppression de \textit{Stacks}, \textit{Conteneurs}, \textit{Images}, \textit{Volumes} et \textit{Réseaux} depuis la barre d'outils, les menus ou les raccourcis clavier. \\
+Édition en place & Modification directe dans le panneau de détails (noms, tags, pilotes, politiques de redémarrage, tables éditables pour ports, variables d'env, montages, réseaux et healthcheck). \\
+Contrôle de saisie & Validateurs Qt (\texttt{QRegularExpressionValidator}) bloquant les caractères invalides dès la frappe (noms Docker, dépôt/tag d'image, CIDR réseau, ports exposés). \\
+Dérivation d'images & Support de l'héritage \texttt{FROM} : calcul des variables \texttt{ENV} et ports \texttt{EXPOSE} effectifs, affichage en grisé des valeurs héritées et possibilité de surcharge locale. \\
+Cohérence métier & Refus des cycles de parenté entre images, blocage de la suppression d'images/volumes/réseaux utilisés ou d'une stack active, et signalement des conflits de ports dans la barre d'état. \\
+Recherche / Filtrage & Barre de recherche temps réel reliée à un \texttt{QSortFilterProxyModel} (filtrage récursif insensible à la casse). \\
+Persistance \& Formats & Sauvegarde/chargement complet en JSON (\texttt{JsonIO}), import/export \texttt{Dockerfile} (\texttt{DockerfileIO}) et export \texttt{docker-compose.yml} (\texttt{ComposeExporter}). \\
+Moteur d'exécution & Détection automatique de Docker au lancement (\texttt{DockerCliRuntime} via \texttt{docker version}) ; bascule automatique vers \texttt{SimulatedRuntime} si Docker est absent (ou via l'option \texttt{--simulation}). \\
+Tableau de bord & Vue synthétique des conteneurs (état, CPU\%, mémoire en Mo) et alertes de conflits de ports. \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des fonctionnalités implémentées.}
+\end{table}
+
+% ============================================================================
+\section{Guide de démonstration — Cas d'utilisation}
+% ============================================================================
+
+Cette section présente le scénario pas-à-pas illustré par les captures d'écran de l'application.
+
+\subsection{UC1 — Lancement et chargement du projet d'exemple}
+\textbf{Objectif :} découvrir l'interface vide puis charger un projet complet prêt à l'emploi.
+\begin{enumerate}[nosep]
+    \item Au lancement, l'arborescence et le tableau de bord sont vides (mode simulation indiqué en bas à droite).
+    \item Cliquer sur \textbf{Fichier $\rightarrow$ Charger un projet d'exemple}.
+    \item Les 4 catégories (\textit{Stacks}, \textit{Images}, \textit{Volumes}, \textit{Réseaux}) et le tableau de bord se remplissent immédiatement ; sélectionner un conteneur (ex. \texttt{web}) affiche ses détails à droite.
+\end{enumerate}
+\screenshot{uc1_1_accueil_vide.png}{UC1 (1/3) — Interface initiale vide au démarrage.}
+\screenshot{uc1_2_menu_charger_exemple.png}{UC1 (2/3) — Sélection de \textit{Charger un projet d'exemple} dans le menu \textit{Fichier}.}
+\screenshot{uc1_3_exemple_charge.png}{UC1 (3/3) — Projet d'exemple chargé avec détails du conteneur \texttt{web}.}
+
+\subsection{UC2 — Création d'une Stack et d'un Conteneur}
+\textbf{Objectif :} créer un groupe de services et y ajouter un conteneur édité en place.
+\begin{enumerate}[nosep]
+    \item Cliquer sur \textbf{Ajouter $\rightarrow$ Stack} et renommer la stack directement à droite (\texttt{mon-app}).
+    \item Avec \texttt{mon-app} sélectionnée, cliquer sur \textbf{Ajouter $\rightarrow$ Conteneur}.
+    \item Renommer le conteneur (\texttt{api}), choisir son image (\texttt{nginx:1.25}) et sa politique de redémarrage (\texttt{always}).
+\end{enumerate}
+\screenshot{uc2_1_menu_ajouter_stack.png}{UC2 (1/3) — Ouverture du menu \textit{Ajouter $\rightarrow$ Stack}.}
+\screenshot{uc2_2_stack_creee_ajouter_conteneur.png}{UC2 (2/3) — Stack \texttt{mon-app} créée et ajout d'un conteneur.}
+\screenshot{uc2_3_conteneur_api_configure.png}{UC2 (3/3) — Conteneur \texttt{api} configuré avec l'image \texttt{nginx:1.25}.}
+
+\subsection{UC3 — Ports et détection automatique de conflits}
+\textbf{Objectif :} configurer un mappage de port et vérifier la détection de conflit.
+\begin{enumerate}[nosep]
+    \item Dans l'onglet \textbf{Ports} de \texttt{api}, ajouter le mapping \texttt{8080:80/TCP}.
+    \item Comme le conteneur \texttt{web} utilise déjà le port hôte \texttt{8080}, la ligne passe en rouge et la barre d'état signale le conflit : \textit{« Conflit de ports : port 8080/TCP utilisé par web, api »}.
+\end{enumerate}
+\screenshot{uc3_1_conflit_port_8080.png}{UC3 — Détection d'un conflit de port sur le port hôte \texttt{8080/TCP}.}
+
+\subsection{UC4 — Dérivation d'image (\texttt{FROM}), héritage et anti-cycle}
+\textbf{Objectif :} illustrer l'héritage \texttt{ENV}/\texttt{EXPOSE} entre images et le refus des cycles de parenté.
+\begin{enumerate}[nosep]
+    \item Sélectionner \texttt{webapp:1.0} : ses variables héritées (\texttt{LANG} de \texttt{ubuntu:22.04} et \texttt{NGINX\_VERSION} de \texttt{nginx:1.25}) apparaissent en \textbf{grisé}, tandis que \texttt{APP\_ENV} est propre à l'image.
+    \item Cliquer sur \textbf{Dériver une image} crée \texttt{webapp-derivee-1:latest} qui hérite à son tour de toute la chaîne.
+    \item Tenter de définir \texttt{webapp:1.0} comme parent de \texttt{ubuntu:22.04} est bloqué par \texttt{ProjectFacade} avec un message d'erreur dans la barre d'état.
+\end{enumerate}
+\screenshot{uc4_1_image_webapp_heritage.png}{UC4 (1/4) — Variables héritées en grisé sur \texttt{webapp:1.0}.}
+\screenshot{uc4_2_bouton_deriver_image.png}{UC4 (2/4) — Action \textit{Dériver une image} dans la barre d'outils.}
+\screenshot{uc4_3_image_derivee_creee.png}{UC4 (3/4) — Nouvelle image \texttt{webapp-derivee-1:latest} héritant de \texttt{webapp:1.0}.}
+\screenshot{uc4_4_erreur_cycle_parente.png}{UC4 (4/4) — Refus d'un cycle de parenté sur \texttt{ubuntu:22.04}.}
+
+\subsection{UC5 — Réseaux, Montages, Healthcheck et règles de cohérence}
+\textbf{Objectif :} configurer le réseau, le stockage et la surveillance d'un conteneur, puis vérifier l'intégrité référentielle.
+\begin{enumerate}[nosep]
+    \item Créer un réseau (\textbf{Ajouter $\rightarrow$ Réseau}) nommé \texttt{dmz} avec le sous-réseau \texttt{172.25.0.0/16} (validé par \texttt{QValidator}).
+    \item Sur le conteneur \texttt{web}, attacher le réseau \texttt{dmz} (onglet \textbf{Réseaux}), vérifier les montages \texttt{bind} et \texttt{volume} (onglet \textbf{Montages}) et activer le \textbf{Healthcheck} (\texttt{curl -f http://localhost/}, suivi en temps réel dans le tableau de bord en simulation).
+    \item Tenter de supprimer le volume \texttt{db-data} utilisé par \texttt{web} et \texttt{db} : la suppression est refusée dans la barre d'état.
+\end{enumerate}
+\screenshot{uc5_1_creation_reseau_dmz.png}{UC5 (1/5) — Création du réseau \texttt{dmz} (\texttt{172.25.0.0/16}).}
+\screenshot{uc5_2_attachement_reseaux.png}{UC5 (2/5) — Attachement des réseaux \texttt{frontend}, \texttt{backend} et \texttt{dmz} sur \texttt{web}.}
+\screenshot{uc5_3_montages_conteneur.png}{UC5 (3/5) — Montages \texttt{bind} et \texttt{volume} (\texttt{db-data}) d'un conteneur.}
+\screenshot{uc5_4_healthcheck_simulation.png}{UC5 (4/5) — Configuration du \textit{Healthcheck} et suivi CPU/RAM en simulation.}
+\screenshot{uc5_5_refus_suppression_volume.png}{UC5 (5/5) — Refus de suppression d'un volume monté dans des conteneurs.}
+
+\subsection{UC6 — Persistance JSON, Dockerfile et Docker Compose}
+\textbf{Objectif :} sauvegarder le projet et exporter vers des formats Docker standards.
+\begin{enumerate}[nosep]
+    \item \textbf{Fichier $\rightarrow$ Enregistrer sous...} : sauvegarde complète du modèle au format JSON (\texttt{projet.json}).
+    \item \textbf{Fichier $\rightarrow$ Exporter Dockerfile...} : génération d'un \texttt{Dockerfile} pour l'image sélectionnée.
+    \item \textbf{Fichier $\rightarrow$ Exporter docker-compose.yml...} : génération du fichier YAML de la stack sélectionnée pour \texttt{docker compose up -d}.
+\end{enumerate}
+\screenshot{uc6_1_menu_enregistrer_json.png}{UC6 (1/3) — Sauvegarde du projet au format JSON.}
+\screenshot{uc6_2_menu_exporter_dockerfile.png}{UC6 (2/3) — Export d'une image au format \texttt{Dockerfile}.}
+\screenshot{uc6_3_menu_exporter_compose.png}{UC6 (3/3) — Export d'une stack au format \texttt{docker-compose.yml}.}
+
+\subsection{UC7 — Pilotage réel avec Docker (\texttt{start} / \texttt{stop})}
+\textbf{Objectif :} démontrer l'exécution réelle sur un conteneur présent sur la machine hôte.
+\begin{enumerate}[nosep]
+    \item Vérifier avec \texttt{docker ps -a} et \texttt{docker ps} qu'un conteneur (\texttt{docker-model-runner}) existe sur la machine mais est arrêté (\textit{Exited}).
+    \item Lancer Dockermanager : il détecte Docker automatiquement et affiche \textbf{\texttt{Mode : Docker}} en bas à droite. Créer un conteneur portant exactement le même nom (\texttt{docker-model-runner}).
+    \item Cliquer sur \textbf{Démarrer} : Dockermanager exécute \texttt{docker start docker-model-runner} ; le conteneur passe à \textit{En cours} dans l'interface et apparaît \texttt{Up (healthy)} dans \texttt{docker ps}.
+    \item Cliquer sur \textbf{Arrêter} : le conteneur repasse à \textit{Arrêté} et disparaît de \texttt{docker ps}.
+\end{enumerate}
+\screenshot{uc7_1_docker_ps_a_exited.png}{UC7 (1/5) — Conteneur existant \texttt{docker-model-runner} à l'état \textit{Exited} sur la machine.}
+\screenshot{uc7_2_docker_ps_vide.png}{UC7 (2/5) — \texttt{docker ps} : aucun conteneur actif avant le test.}
+\screenshot{uc7_3_app_mode_docker_creation.png}{UC7 (3/5) — Dockermanager en \textit{Mode : Docker} avec le conteneur \texttt{docker-model-runner}.}
+\screenshot{uc7_4_demarrage_reel_en_cours.png}{UC7 (4/5) — Démarrage réel : \textit{En cours} dans l'app et \texttt{Up (healthy)} dans \texttt{docker ps}.}
+\screenshot{uc7_5_arret_reel_termine.png}{UC7 (5/5) — Arrêt réel : \textit{Arrêté} dans l'app et absent de \texttt{docker ps}.}
+
+% ============================================================================
+\section{Limites actuelles et perspectives}
+% ============================================================================
+
+\subsection{Pourquoi \texttt{docker start} plutôt que \texttt{docker run} ?}
+Dans la version actuelle, \texttt{DockerCliRuntime} utilise \texttt{docker start}, \texttt{docker stop}, \texttt{docker pause} et \texttt{docker unpause} sur des conteneurs déjà présents sur la machine hôte (et portant le même nom).
+
+L'implémentation directe de \texttt{docker run} n'a pas été retenue à ce stade car elle nécessite au préalable deux briques complémentaires :
+\begin{enumerate}[nosep]
+    \item \textbf{Accès aux images locales du périphérique} : interroger le daemon Docker (\texttt{docker images}) pour lister et proposer les images réellement disponibles sur la machine.
+    \item \textbf{Téléchargement depuis un registry distant} : intégrer une fonctionnalité \texttt{docker pull <image>:<tag>} (avec suivi asynchrone de progression) lorsque l'image demandée n'est pas présente localement.
+\end{enumerate}
+
+\subsection{Fonctionnalités prochaines}
+\begin{itemize}[leftmargin=*]
+    \item Implémentation du \texttt{docker pull} et de la synchronisation des images/conteneurs locaux du poste.
+    \item Support complet de \texttt{docker run} (création automatique du conteneur avec ports, variables, montages et réseaux) et lecture des statistiques réelles via \texttt{docker stats}.
+    \item Internationalisation complète avec fichiers de traduction (\texttt{QTranslator}) et sauvegarde des préférences utilisateur (\texttt{QSettings}).
+\end{itemize}
+
+\end{document}

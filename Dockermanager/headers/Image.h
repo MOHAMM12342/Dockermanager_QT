@@ -13,7 +13,7 @@ class EnvVar;
  * Les variables ENV et les ports EXPOSE sont hérités du parent et peuvent être
  * surchargés localement. Le nom de la ressource est le repository.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Image : public Resource
 {

@@ -19,8 +19,6 @@ class PortMapping;
  * Il utilise exactement une Image, peut être attaché à plusieurs Network et
  * possède (composition) ses ports, variables, montages et son healthcheck
  * optionnel : ils sont détruits avec lui.
- *
- * @author NOM Prénom (à compléter)
  */
 class Container : public Resource
 {

@@ -11,7 +11,7 @@
  * Une ressource possède un identifiant unique généré automatiquement,
  * un nom et des labels clé/valeur.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Resource
 {

@@ -7,7 +7,7 @@ class Stack;
 
 /**
  * @brief Export d'une stack au format docker-compose.yml.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class ComposeExporter
 {

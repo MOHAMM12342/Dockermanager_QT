@@ -1,0 +1,53 @@
+# Stack « webshop » exportée par Dockermanager
+name: "webshop"
+services:
+  web:
+    image: "webapp:1.0"
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: "staging"
+    volumes:
+      - "./html:/usr/share/nginx/html:ro"
+      - "db-data:/data"
+    networks:
+      - frontend
+      - backend
+      - dmz
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/"]
+      interval: 1s
+  db:
+    image: "postgres:16"
+    restart: on-failure
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: "secret"
+    volumes:
+      - "db-data:/var/lib/postgresql/data"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+volumes:
+  db-data:
+    driver: local
+networks:
+  frontend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+  backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16
+  dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16

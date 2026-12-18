@@ -31,7 +31,7 @@ QT_END_NAMESPACE
  * suppressions, actions sur les conteneurs et opérations sur les fichiers
  * passent par ProjectFacade.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class MainWindow : public QMainWindow
 {

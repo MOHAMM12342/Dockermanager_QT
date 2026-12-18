@@ -6,7 +6,7 @@
 /**
  * @file Enums.h
  * @brief Énumérations du modèle (état d'un conteneur, politique de redémarrage, protocole).
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 
 /**

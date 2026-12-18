@@ -10,10 +10,11 @@ class QProcess;
 /**
  * @brief Moteur réel : pilote Docker en lançant la commande « docker » avec QProcess.
  *
- * Utilisé seulement si l'application est lancée avec l'option --docker et que
- * Docker est installé ; sinon ProjectFacade utilise SimulatedRuntime.
+ * Utilisé automatiquement si Docker est disponible sur la machine (sauf si
+ * l'application est lancée avec --simulation) ; sinon ProjectFacade bascule
+ * vers SimulatedRuntime.
  *
- * @author NOM Prénom (à compléter)
+ * @author Mohammed Baddi
  */
 class DockerCliRuntime : public IContainerRuntime
 {

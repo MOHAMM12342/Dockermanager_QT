@@ -13,7 +13,7 @@
 
 /**
  * @brief Variable d'environnement (ENV) d'une image ou d'un conteneur.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class EnvVar
 {
@@ -34,7 +34,7 @@ private:
 
 /**
  * @brief Redirection d'un port de l'hôte vers un port du conteneur.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class PortMapping
 {
@@ -61,7 +61,7 @@ private:
 
 /**
  * @brief Commande de vérification de santé d'un conteneur (HEALTHCHECK).
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Healthcheck
 {

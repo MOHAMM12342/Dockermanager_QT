@@ -7,7 +7,7 @@ class Image;
 
 /**
  * @brief Export / import d'une image au format Dockerfile (FROM, LABEL, ENV, EXPOSE).
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class DockerfileIO
 {

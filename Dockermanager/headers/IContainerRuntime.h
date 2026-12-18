@@ -14,7 +14,7 @@
  * statistiques et les erreurs. Elle hérite de QObject uniquement pour
  * pouvoir déclarer ces signaux.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class IContainerRuntime : public QObject
 {
