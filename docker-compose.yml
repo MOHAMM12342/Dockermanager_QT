@@ -1,0 +1,6 @@
+# Stack « stack-1 » exportée par Dockermanager
+name: "stack-1"
+services:
+  conteneur-1:
+    image: "image1:latest"
+    restart: always

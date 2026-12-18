@@ -13,7 +13,7 @@ class QProcess;
  * Utilisé seulement si l'application est lancée avec l'option --docker et que
  * Docker est installé ; sinon ProjectFacade utilise SimulatedRuntime.
  *
- * @author NOM Prénom (à compléter)
+ * @author Mohammed Baddi
  */
 class DockerCliRuntime : public IContainerRuntime
 {

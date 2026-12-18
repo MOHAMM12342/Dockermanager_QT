@@ -7,7 +7,7 @@ class Volume;
 
 /**
  * @brief Montage abstrait d'un conteneur (bind, volume ou tmpfs).
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Mount
 {
@@ -39,7 +39,7 @@ protected:
 
 /**
  * @brief Montage d'un dossier de l'hôte dans le conteneur.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class BindMount : public Mount
 {
@@ -58,7 +58,7 @@ private:
 
 /**
  * @brief Montage d'un Volume du projet dans le conteneur.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class VolumeMount : public Mount
 {
@@ -77,7 +77,7 @@ private:
 
 /**
  * @brief Système de fichiers temporaire en mémoire.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class TmpfsMount : public Mount
 {

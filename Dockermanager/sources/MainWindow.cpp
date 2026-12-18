@@ -1305,7 +1305,7 @@ void MainWindow::onAbout()
                        tr("<h3>Dockermanager %1</h3>"
                           "<p>Gestion de stacks, conteneurs, images, volumes et réseaux Docker.</p>"
                           "<p>Projet LAOA — Qt %2 — moteur : %3</p>"
-                          "<p>Auteurs : NOM Prénom, NOM Prénom (à compléter)</p>"
+                          "<p>Auteurs : Houda Masdari, Mohammed Baddi</p>"
                           "<p>Icônes : thème standard de Qt.</p>")
                            .arg(QCoreApplication::applicationVersion(), QString::fromLatin1(qVersion()),
                                 facade->runtimeName()));

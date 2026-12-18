@@ -26,7 +26,7 @@ class Volume;
  * Le modèle possède les Stack, Image, Volume et Network (et, via les stacks,
  * les conteneurs). Il applique les règles de cohérence lors des suppressions.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class ProjectModel : public QAbstractItemModel
 {

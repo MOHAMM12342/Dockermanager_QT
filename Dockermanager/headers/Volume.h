@@ -5,7 +5,7 @@
 
 /**
  * @brief Volume Docker partagé, référencé par les VolumeMount des conteneurs.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Volume : public Resource
 {

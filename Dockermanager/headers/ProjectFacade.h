@@ -25,7 +25,7 @@ class Volume;
  * la persistance à JsonIO, DockerfileIO et ComposeExporter. En cas d'échec,
  * le message est disponible avec lastError() et émis par errorOccurred().
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class ProjectFacade : public QObject
 {

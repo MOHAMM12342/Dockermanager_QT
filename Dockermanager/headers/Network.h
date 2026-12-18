@@ -5,7 +5,7 @@
 
 /**
  * @brief Réseau Docker partagé auquel des conteneurs peuvent être attachés.
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Network : public Resource
 {

@@ -1,0 +1,50 @@
+{
+    "format": "dockermanager",
+    "images": [
+        {
+            "env": [
+            ],
+            "exposedPorts": [
+            ],
+            "id": "50a6f73c6d88",
+            "labels": {
+            },
+            "parent": null,
+            "repository": "image1",
+            "tag": "latest"
+        }
+    ],
+    "networks": [
+    ],
+    "stacks": [
+        {
+            "containers": [
+                {
+                    "env": [
+                    ],
+                    "healthcheck": null,
+                    "id": "52c1520bafa0",
+                    "image": "50a6f73c6d88",
+                    "labels": {
+                    },
+                    "mounts": [
+                    ],
+                    "name": "conteneur-1",
+                    "networks": [
+                    ],
+                    "ports": [
+                    ],
+                    "restartPolicy": "always",
+                    "state": "created"
+                }
+            ],
+            "id": "8d24ab3fd207",
+            "labels": {
+            },
+            "name": "stack-1"
+        }
+    ],
+    "version": 1,
+    "volumes": [
+    ]
+}

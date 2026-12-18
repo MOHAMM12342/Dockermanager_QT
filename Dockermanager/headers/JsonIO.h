@@ -11,7 +11,7 @@ class ProjectModel;
  * Les références entre ressources (image d'un conteneur, parent FROM, volume
  * d'un montage, réseaux) sont enregistrées par identifiant.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class JsonIO
 {

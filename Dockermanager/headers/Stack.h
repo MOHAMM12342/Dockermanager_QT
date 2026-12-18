@@ -12,7 +12,7 @@ class Container;
  *
  * La stack possède ses conteneurs et les détruit avec elle.
  *
- * @author NOM Prénom (à compléter)
+ * @author Houda Masdari
  */
 class Stack : public Resource
 {
