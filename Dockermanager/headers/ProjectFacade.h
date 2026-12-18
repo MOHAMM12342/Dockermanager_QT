@@ -33,8 +33,8 @@ class ProjectFacade : public QObject
 
 public:
     /**
-     * @brief Crée le modèle et choisit le moteur : Docker réel si l'application
-     *        est lancée avec --docker et que Docker est disponible, sinon simulation.
+     * @brief Crée le modèle et choisit automatiquement le moteur : Docker réel si
+     *        Docker est disponible sur la machine (sauf avec --simulation), sinon simulation.
      */
     explicit ProjectFacade(QObject *parent = nullptr);
 

@@ -15,7 +15,8 @@ ProjectFacade::ProjectFacade(QObject *parent)
     : QObject(parent)
     , model(new ProjectModel(this))
 {
-    if (QCoreApplication::arguments().contains(QStringLiteral("--docker"))) {
+    const bool forceSimulation = QCoreApplication::arguments().contains(QStringLiteral("--simulation"));
+    if (!forceSimulation) {
         auto *docker = new DockerCliRuntime(this);
         if (docker->isAvailable()) {
             runtime = docker;

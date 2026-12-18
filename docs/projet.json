@@ -1,0 +1,297 @@
+{
+    "format": "dockermanager",
+    "images": [
+        {
+            "env": [
+                {
+                    "key": "LANG",
+                    "value": "C.UTF-8"
+                }
+            ],
+            "exposedPorts": [
+            ],
+            "id": "7b420e480f9b",
+            "labels": {
+            },
+            "parent": null,
+            "repository": "ubuntu",
+            "tag": "22.04"
+        },
+        {
+            "env": [
+                {
+                    "key": "NGINX_VERSION",
+                    "value": "1.25"
+                }
+            ],
+            "exposedPorts": [
+                80
+            ],
+            "id": "bc24d79c3528",
+            "labels": {
+            },
+            "parent": "7b420e480f9b",
+            "repository": "nginx",
+            "tag": "1.25"
+        },
+        {
+            "env": [
+                {
+                    "key": "APP_ENV",
+                    "value": "production"
+                }
+            ],
+            "exposedPorts": [
+            ],
+            "id": "53a3f86b43f4",
+            "labels": {
+            },
+            "parent": "bc24d79c3528",
+            "repository": "webapp",
+            "tag": "1.0"
+        },
+        {
+            "env": [
+                {
+                    "key": "PGDATA",
+                    "value": "/var/lib/postgresql/data"
+                }
+            ],
+            "exposedPorts": [
+                5432
+            ],
+            "id": "ac1e6174f6df",
+            "labels": {
+            },
+            "parent": null,
+            "repository": "postgres",
+            "tag": "16"
+        },
+        {
+            "env": [
+            ],
+            "exposedPorts": [
+                6379
+            ],
+            "id": "b5ea9375fc7c",
+            "labels": {
+            },
+            "parent": null,
+            "repository": "redis",
+            "tag": "7"
+        },
+        {
+            "env": [
+            ],
+            "exposedPorts": [
+            ],
+            "id": "060b052360ba",
+            "labels": {
+            },
+            "parent": "53a3f86b43f4",
+            "repository": "webapp-derivee-1",
+            "tag": "latest"
+        }
+    ],
+    "networks": [
+        {
+            "driver": "bridge",
+            "id": "5648a4183b8e",
+            "labels": {
+            },
+            "name": "frontend",
+            "subnet": "172.20.0.0/16"
+        },
+        {
+            "driver": "bridge",
+            "id": "cf0f33eb55eb",
+            "labels": {
+            },
+            "name": "backend",
+            "subnet": "172.21.0.0/16"
+        },
+        {
+            "driver": "bridge",
+            "id": "b3a118afe9b4",
+            "labels": {
+            },
+            "name": "dmz",
+            "subnet": "172.25.0.0/16"
+        }
+    ],
+    "stacks": [
+        {
+            "containers": [
+                {
+                    "env": [
+                        {
+                            "key": "APP_ENV",
+                            "value": "staging"
+                        }
+                    ],
+                    "healthcheck": {
+                        "command": "curl -f http://localhost/",
+                        "intervalSec": 1
+                    },
+                    "id": "2d02aadf553f",
+                    "image": "53a3f86b43f4",
+                    "labels": {
+                    },
+                    "mounts": [
+                        {
+                            "hostPath": "./html",
+                            "kind": "bind",
+                            "readOnly": true,
+                            "target": "/usr/share/nginx/html"
+                        },
+                        {
+                            "kind": "volume",
+                            "readOnly": false,
+                            "target": "/data",
+                            "volume": "84b4b3904b7c"
+                        }
+                    ],
+                    "name": "web",
+                    "networks": [
+                        "5648a4183b8e",
+                        "cf0f33eb55eb",
+                        "b3a118afe9b4"
+                    ],
+                    "ports": [
+                        {
+                            "containerPort": 80,
+                            "hostPort": 8080,
+                            "protocol": "TCP"
+                        }
+                    ],
+                    "restartPolicy": "always",
+                    "state": "paused"
+                },
+                {
+                    "env": [
+                        {
+                            "key": "POSTGRES_PASSWORD",
+                            "value": "secret"
+                        }
+                    ],
+                    "healthcheck": {
+                        "command": "pg_isready -U postgres",
+                        "intervalSec": 10
+                    },
+                    "id": "03f008dc287e",
+                    "image": "ac1e6174f6df",
+                    "labels": {
+                    },
+                    "mounts": [
+                        {
+                            "kind": "volume",
+                            "readOnly": false,
+                            "target": "/var/lib/postgresql/data",
+                            "volume": "84b4b3904b7c"
+                        }
+                    ],
+                    "name": "db",
+                    "networks": [
+                        "cf0f33eb55eb"
+                    ],
+                    "ports": [
+                        {
+                            "containerPort": 5432,
+                            "hostPort": 5432,
+                            "protocol": "TCP"
+                        }
+                    ],
+                    "restartPolicy": "on-failure",
+                    "state": "created"
+                }
+            ],
+            "id": "4d4de48825e1",
+            "labels": {
+            },
+            "name": "webshop"
+        },
+        {
+            "containers": [
+                {
+                    "env": [
+                    ],
+                    "healthcheck": null,
+                    "id": "f16bb1f336d0",
+                    "image": "b5ea9375fc7c",
+                    "labels": {
+                    },
+                    "mounts": [
+                        {
+                            "kind": "tmpfs",
+                            "readOnly": false,
+                            "sizeMb": 64,
+                            "target": "/tmp"
+                        }
+                    ],
+                    "name": "cache",
+                    "networks": [
+                        "cf0f33eb55eb"
+                    ],
+                    "ports": [
+                        {
+                            "containerPort": 6379,
+                            "hostPort": 6379,
+                            "protocol": "TCP"
+                        }
+                    ],
+                    "restartPolicy": "no",
+                    "state": "created"
+                }
+            ],
+            "id": "d95aaf70345f",
+            "labels": {
+            },
+            "name": "outils"
+        },
+        {
+            "containers": [
+                {
+                    "env": [
+                        {
+                            "key": "PORT",
+                            "value": "8080"
+                        }
+                    ],
+                    "healthcheck": null,
+                    "id": "bd73cc0b267c",
+                    "image": "bc24d79c3528",
+                    "labels": {
+                    },
+                    "mounts": [
+                    ],
+                    "name": "api",
+                    "networks": [
+                    ],
+                    "ports": [
+                        {
+                            "containerPort": 80,
+                            "hostPort": 8080,
+                            "protocol": "TCP"
+                        }
+                    ],
+                    "restartPolicy": "always",
+                    "state": "created"
+                }
+            ],
+            "id": "f862ce68188e",
+            "labels": {
+            },
+            "name": "mon-app"
+        }
+    ],
+    "version": 1,
+    "volumes": [
+        {
+            "driver": "local",
+            "id": "84b4b3904b7c",
+            "labels": {
+            },
+            "name": "db-data"
+        }
+    ]
+}
